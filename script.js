@@ -132,3 +132,7 @@ track.addEventListener("touchend", (event) => {
 controls.hidden = false;
 saying.classList.add("quotes-ready");
 show(0);
+
+// Escape hides a hover bubble until the pointer or focus moves to something else.
+addEventListener("keydown", (event) => { if (event.key === "Escape") root.classList.add("no-tips"); });
+for (const name of ["mouseover", "focusin"]) addEventListener(name, () => root.classList.remove("no-tips"));
