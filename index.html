@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Le, mechanical engineering portfolio</title>
+<meta name="description" content="Jason Le is a mechanical engineering student at the University of Washington who designs, prints, machines and tests mechanisms.">
+<meta property="og:title" content="Jason Le, mechanical engineering portfolio">
+<meta property="og:description" content="Mechanisms, robots and the prototypes behind them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jasonle007.github.io/">
+<meta property="og:image" content="https://jasonle007.github.io/images/spirob-grip.jpg">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Jason Le</a>
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a class="out" href="https://github.com/jasonle007">GitHub</a>
+    <a class="out" href="https://www.linkedin.com/in/jason-q-le/">LinkedIn</a>
+    <a class="out" href="https://github.com/jasonle007/resume/blob/main/JasonLeResume.pdf">Resume</a>
+  </nav>
+  <div class="meander" aria-hidden="true"><div class="meander-fill"></div></div>
+</header>
+
+<main id="main">
+
+<section class="temple" id="top">
+  <div class="pediment" aria-hidden="true"></div>
+  <div class="architrave"><h1>Jason Le</h1></div>
+  <div class="frieze" aria-hidden="true"></div>
+  <div class="porch">
+    <div class="column" aria-hidden="true"></div>
+    <div class="column second" aria-hidden="true"></div>
+    <div class="intro">
+      <p class="lead">I design mechanisms, build them, break them, and build them better.</p>
+      <p>Mechanical engineering student at the University of Washington. I lead mechanical design at a startup, build a research device for ankle biomechanics, and teach CAD.</p>
+      <p class="actions">
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button plain" href="https://github.com/jasonle007/resume/blob/main/JasonLeResume.pdf">Read my resume</a>
+      </p>
+    </div>
+    <div class="column second" aria-hidden="true"></div>
+    <div class="column" aria-hidden="true"></div>
+  </div>
+  <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<section class="block" id="experience">
+  <h2>Experience</h2>
+  <p class="hint">Open a role to read more.</p>
+
+  <details class="role" open>
+    <summary>
+      <span class="role-title">Lead Mechanical Engineer</span>
+      <span class="role-place">AutoStringer, Seattle startup</span>
+      <span class="role-date">Sep 2026 to now</span>
+    </summary>
+    <div class="role-body">
+      <p>AutoStringer is developing an automated tennis racket stringing machine. I own the full assembly CAD in Onshape.</p>
+      <ul>
+        <li>Design and prototype the XYZ carriage system that positions the string.</li>
+        <li>Lead mechanical design of the full system prototype.</li>
+        <li>Develop a hydraulic clamping mechanism, docked by the gantry, to do the job of floating tennis clamps.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="role">
+    <summary>
+      <span class="role-title">Robotics Researcher</span>
+      <span class="role-place">CoRE Lab, University of Washington</span>
+      <span class="role-date">May 2026 to now</span>
+    </summary>
+    <div class="role-body">
+      <p>I design a device that measures human ankle proprioception, the sense of where your joint is, within UW's Department of Orthopaedic Surgery and Sports Medicine.</p>
+      <ul>
+        <li>Carry the drivetrain from requirements and static load analysis through CAD, prototyping and assembly.</li>
+        <li>Build the gearbox, motor mount and structural mount from 3D printed parts and purchased hardware.</li>
+        <li>Present prototypes at weekly check-ins with the principal investigator.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="role">
+    <summary>
+      <span class="role-title">Undergraduate Teaching Assistant</span>
+      <span class="role-place">ME 123, Visualization and CAD</span>
+      <span class="role-date">Sep 2026 to now</span>
+    </summary>
+    <div class="role-body">
+      <ul>
+        <li>Lead two weekly SolidWorks labs of 26 students, covering parametric modeling, manufacturing and GD&amp;T.</li>
+        <li>Grade work for 170 students with a team of 7 teaching assistants.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="role">
+    <summary>
+      <span class="role-title">Drivetrain Engineer</span>
+      <span class="role-place">Human Powered Submarine</span>
+      <span class="role-date">Oct 2025 to Jun 2026</span>
+    </summary>
+    <div class="role-body">
+      <p>The team placed 3rd at the 2026 European International Submarine Races.</p>
+      <ul>
+        <li>Modeled gears, freehubs, bearings and shafts that turn pedaling into counter-rotating propeller thrust.</li>
+        <li>CNC milled the crankshaft side plates and checked them against the drawings for gear train alignment.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="block" id="projects">
+  <h2>Projects</h2>
+
+  <article class="project">
+    <figure><img src="images/spirob-grip.jpg" width="900" height="1200" loading="lazy" alt="Translucent soft robotic arm curled around a small basketball"></figure>
+    <div class="project-text">
+      <h3>SpiRob soft arm</h3>
+      <p>A tendon-driven arm, 250 mm long, that curls around whatever it touches. I recreated it from a published research paper and printed it in flexible TPU.</p>
+      <p class="result">Held a 5 lb pull before slipping.</p>
+      <details>
+        <summary>What went wrong and what fixed it</summary>
+        <ul>
+          <li>The first model was a smooth cone with shallow notches and looked nothing like the paper's arm. I switched to deep, repeated tapered units.</li>
+          <li>Fishing line would not feed through 1.0 mm cable holes, so I opened them to 2.0 mm.</li>
+          <li>Slower printing, less retraction and strong supports gave the first good full-length print.</li>
+        </ul>
+        <p>Based on <a href="https://www.cell.com/device/fulltext/S2666-9986(24)00603-3">SpiRobs by Wang, Freris and Wei</a>. I used AI help to write the script that generates the profile.</p>
+      </details>
+      <p><a href="https://github.com/jasonle007/SpiRobs-Arm-Recreation">CAD and build log on GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="project">
+    <figure><img src="images/rubert.jpg" width="900" height="1200" loading="lazy" alt="Six-legged 3D printed spider robot with exposed servo wiring on a terrazzo table"></figure>
+    <div class="project-text">
+      <h3>Rubert the spider robot</h3>
+      <p>A walking robot from UW's WOOF3D club. I took on the legs: Jansen linkages that turn one spinning servo into a natural step.</p>
+      <p class="result">One leg walks cleanly. The full gait is still in progress.</p>
+      <details>
+        <summary>What went wrong and what fixed it</summary>
+        <ul>
+          <li>Links kept snapping, so I turned the parts to run the print layers along the bending direction.</li>
+          <li>Layers separated under load until I printed the parts one at a time.</li>
+          <li>Running my leg geometry through a simulation the team sourced caught a scale error before printing.</li>
+          <li>It took more than 7 prototype cycles to get a working leg.</li>
+        </ul>
+        <figure class="inset"><img src="images/rubert-legs.jpg" width="900" height="1200" loading="lazy" alt="Six printed leg linkages laid out on a steel surface"></figure>
+      </details>
+      <p><a href="https://github.com/jasonle007/Rubert-Spider-Robot">CAD and build log on GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="project">
+    <figure><img src="images/gearbox.jpg" width="380" height="480" loading="lazy" alt="Open cycloidal gearbox held in one hand, showing the rotor and ring of steel pins"></figure>
+    <div class="project-text">
+      <h3>Cycloidal gearbox</h3>
+      <p>A compact, 3D printed speed reducer for the CoRE Lab device, designed around an 11 N·m torque requirement.</p>
+      <p class="result">28 components in a 112 mm package, with $79.40 of purchased parts.</p>
+      <details>
+        <summary>What went wrong and what fixed it</summary>
+        <ul>
+          <li>Printed holes shrank by 0.3 mm. I corrected for it in the slicer.</li>
+          <li>Tight bearing fits were eased with thin cuts that let the plastic flex.</li>
+          <li>Small errors stacked up across the assembly and took more than 12 design cycles to resolve.</li>
+        </ul>
+      </details>
+      <p><a href="https://github.com/jasonle007/Cycloidal-Gearbox">CAD and build log on GitHub</a></p>
+    </div>
+  </article>
+</section>
+
+<section class="saying">
+  <blockquote>
+    <p>That which is an obstacle on the road helps us on this road.</p>
+    <footer>Marcus Aurelius, <cite>Meditations</cite>, book 5</footer>
+  </blockquote>
+</section>
+
+<section class="block" id="skills">
+  <h2>Skills</h2>
+  <div class="pillars">
+    <div><h3>CAD</h3><ul><li>SolidWorks, certified professional (CSWP)</li><li>Onshape</li></ul></div>
+    <div><h3>Design and analysis</h3><ul><li>Mechanism design</li><li>Static load analysis</li><li>Tolerance analysis</li><li>GD&amp;T</li><li>Motion studies</li></ul></div>
+    <div><h3>Manufacturing</h3><ul><li>FDM and SLA 3D printing</li><li>CNC milling</li><li>Lathe operation</li><li>Composite layup</li></ul></div>
+    <div><h3>Code and electronics</h3><ul><li>Python</li><li>C++</li><li>Arduino</li><li>Soldering</li></ul></div>
+  </div>
+</section>
+
+<section class="block about" id="about">
+  <img src="images/jason.jpg" width="600" height="623" loading="lazy" alt="Jason Le">
+  <div>
+    <h2>About</h2>
+    <p>I joined UW's engineering clubs as a freshman, learned to model, print and machine, and have been building robots since.</p>
+    <p>I study mechanical engineering with a minor in applied mathematics, and hold a 3.7 GPA. Away from the workshop, I play pickleball and read philosophy.</p>
+    <p>I am looking for a Summer 2027 internship in mechanical design or robotics.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <h2>Get in touch</h2>
+  <p>LinkedIn is the best way to reach me.</p>
+  <p class="actions">
+    <a class="button" href="https://www.linkedin.com/in/jason-q-le/">Message me on LinkedIn</a>
+    <a class="button plain" href="https://github.com/jasonle007">GitHub</a>
+    <a class="button plain" href="https://github.com/jasonle007/resume/blob/main/JasonLeResume.pdf">Resume</a>
+  </p>
+</footer>
+</body>
+</html>
