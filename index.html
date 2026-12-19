@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/eb-garamond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="script.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
+    <a href="#contact">Contact</a>
     <a class="out" data-tip="See my code" href="https://github.com/jasonle007" target="_blank" rel="noopener">GitHub</a>
     <a class="out" data-tip="Say hello" href="https://www.linkedin.com/in/jason-q-le/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="out" data-tip="Open the PDF" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -38,8 +39,8 @@
 
 <section class="temple" id="top">
   <h1><picture>
-    <source media="(max-width: 820px)" srcset="images/temple-front-small.webp" width="1440" height="804">
-    <img src="images/temple-front.webp" width="2800" height="808" fetchpriority="high" alt="Jason Le">
+    <source media="(max-width: 820px)" srcset="images/temple-ruin-small.webp" width="1440" height="804">
+    <img src="images/temple-ruin.webp" width="2800" height="808" fetchpriority="high" alt="Jason Le">
   </picture></h1>
   <div class="porch">
     <div class="column" aria-hidden="true"></div>
@@ -63,7 +64,7 @@
   <p class="hint">Open a role to read more.</p>
 
   <details class="role" open>
-    <summary><span class="role-title">Lead Mechanical Engineer</span><span class="role-place">AutoStringer, Seattle startup</span><span class="role-date">Sep 2026 to now</span></summary>
+    <summary><span class="role-title">Lead Mechanical Engineer</span><span class="role-place">AutoStringer - Seattle Startup</span><span class="role-date">Sep 2026 to now</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>AutoStringer is developing an automated tennis racket stringing machine. I own the full assembly CAD in Onshape.</p>
@@ -77,7 +78,7 @@
   </details>
 
   <details class="role">
-    <summary><span class="role-title">Undergraduate Teaching Assistant</span><span class="role-place">ME 123, Visualization and CAD</span><span class="role-date">Sep 2026 to now</span></summary>
+    <summary><span class="role-title">Undergraduate Teaching Assistant</span><span class="role-place">ME 123 - Visualization &amp; CAD</span><span class="role-date">Sep 2026 to now</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <ul>
@@ -89,7 +90,7 @@
   </details>
 
   <details class="role">
-    <summary><span class="role-title">Robotics Researcher</span><span class="role-place">CoRE Lab, University of Washington</span><span class="role-date">May 2026 to now</span></summary>
+    <summary><span class="role-title">Robotics Researcher</span><span class="role-place">CoRE Lab - University of Washington</span><span class="role-date">May 2026 to now</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>I design a device that measures human ankle proprioception, the sense of where your joint is, within UW's Department of Orthopaedic Surgery and Sports Medicine.</p>
@@ -119,10 +120,10 @@
     </div></div>
   </details>
   <details class="role">
-    <summary><span class="role-title">Bio-Robotics Engineer</span><span class="role-place">WOOF3D, 3D printing club</span><span class="role-date">Jan 2026 to Jun 2026</span></summary>
+    <summary><span class="role-title">Bio-Robotics Engineer</span><span class="role-place">WOOF3D</span><span class="role-date">Jan 2026 to Jun 2026</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
-          <ul><li>Researched how spiders walk, then compared Jansen and Klann linkages for a leg driven by one servo.</li><li>Modeled and printed the legs in SolidWorks and Onshape, testing each version and feeding the results into the next.</li></ul><p><a data-tip="Click me!" href="#rubert">See Rubert the spider robot</a></p>
+          <ul><li>Researched how spiders walk, then compared Jansen and Klann linkages for a leg driven by one servo.</li><li>Modeled and printed the legs in SolidWorks and Onshape, testing each version and feeding the results into the next.</li></ul><p><a data-tip="Click me!" href="#rubert">See Rubert - Spider Robot</a></p>
       </div>
     </div></div>
   </details>
@@ -152,7 +153,7 @@
   <p class="hint">Open a project to see how it was built.</p>
 
   <details class="role project" id="gearbox">
-    <summary><img class="thumb" src="images/gearbox.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Cycloidal gearbox</span><span class="role-place">A compact speed reducer for an ankle research device.</span></summary>
+    <summary><img class="thumb" src="images/gearbox.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Cycloidal Gearbox</span><span class="role-place">A compact speed reducer for an ankle research device.</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>A compact, 3D printed speed reducer for the CoRE Lab device, designed around an 11 N·m torque requirement.</p>
@@ -173,7 +174,7 @@
     </div></div>
   </details>
   <details class="role project" id="rubert">
-    <summary><img class="thumb" src="images/rubert.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Rubert the spider robot</span><span class="role-place">A six-legged walker with one servo for each leg.</span></summary>
+    <summary><img class="thumb" src="images/rubert.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Rubert - Spider Robot</span><span class="role-place">A six-legged walker with one servo for each leg.</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>A walking robot from UW's WOOF3D club. I took on the legs: Jansen linkages that turn one spinning servo into a natural step.</p>
@@ -196,7 +197,7 @@
     </div></div>
   </details>
   <details class="role project" id="spirob">
-    <summary><img class="thumb" src="images/spirob-grip.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">SpiRob soft arm</span><span class="role-place">A soft arm that curls around whatever it touches.</span></summary>
+    <summary><img class="thumb" src="images/spirob-grip.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">SpiRob Soft Arm</span><span class="role-place">A soft arm that curls around whatever it touches.</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>A tendon-driven arm, 250 mm long, that curls around whatever it touches. I recreated it from a published research paper and printed it in flexible TPU.</p>
@@ -219,10 +220,10 @@
     </div></div>
   </details>
 
-  <h3 class="smaller">Smaller builds</h3>
+  <h3 class="smaller">Sub-Projects</h3>
 
   <details class="role project" id="guard">
-    <summary><img class="thumb" src="images/guard-fitted.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Submarine gear guard</span><span class="role-place">A printed shield between the diver and the drive gear.</span></summary>
+    <summary><img class="thumb" src="images/guard-fitted.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Submarine Gear Guard</span><span class="role-place">A printed shield between the diver and the drive gear.</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>The submarine's large drive gear sits exposed inside a tight hull, close to the diver. With three drivetrain teammates, I designed and 3D printed a guard to cover it.</p>
@@ -239,7 +240,7 @@
     </div></div>
   </details>
   <details class="role project" id="toys">
-    <summary><img class="thumb" src="images/toy-buttons.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Adapted toys</span><span class="role-place">Rewiring toys so more kids can play with them.</span></summary>
+    <summary><img class="thumb" src="images/toy-buttons.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Adapted Toys</span><span class="role-place">Rewiring toys so more kids can play with them.</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>At Husky ADAPT events, we open up toys and make them more accessible for kids. Most of the work is soldering and rerouting wires, so that pressing one large button can run the toy.</p>
@@ -255,7 +256,7 @@
     </div></div>
   </details>
   <details class="role project" id="bench">
-    <summary><img class="thumb" src="images/bench-done.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Therapy center bench</span><span class="role-place">A padded bench built to a therapy center's needs.</span></summary>
+    <summary><img class="thumb" src="images/bench-done.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Physical Therapy Treadmill Bench</span><span class="role-place">A padded bench built to a therapy center's needs.</span></summary>
     <div class="panel"><div class="inside">
       <div class="words">
           <p>At a Husky ADAPT event, my team built a bench for a physical therapy center. The blueprint left people unsure where to start, so I gathered our questions and went through them with the center's representative. Her answers told us which features mattered most and let us split up the work.</p>
@@ -310,9 +311,9 @@
 
 <footer class="foot" id="contact">
   <h2>Get in touch</h2>
-  <p>LinkedIn is the best way to reach me.</p>
   <p class="actions">
-    <a class="button" data-tip="Say hello" href="https://www.linkedin.com/in/jason-q-le/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <a class="button" data-tip="jasonle@uw.edu" href="mailto:jasonle@uw.edu">Email me</a>
+    <a class="button plain" data-tip="Say hello" href="https://www.linkedin.com/in/jason-q-le/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="button plain" data-tip="See my code" href="https://github.com/jasonle007" target="_blank" rel="noopener">GitHub</a>
     <a class="button plain" data-tip="Open the PDF" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
   </p>
