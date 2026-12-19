@@ -153,3 +153,18 @@ show(0);
 // Escape hides a hover bubble until the pointer or focus moves to something else.
 addEventListener("keydown", (event) => { if (event.key === "Escape") root.classList.add("no-tips"); });
 for (const name of ["mouseover", "focusin"]) addEventListener(name, () => root.classList.remove("no-tips"));
+
+// The sun turns the site dark and becomes a moon. The choice is remembered on this device.
+const sky = document.querySelector(".sky");
+function setTheme(dark) {
+  if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+  sky.setAttribute("aria-pressed", dark);
+  sky.dataset.tip = dark ? "Light mode" : "Dark mode";
+}
+setTheme(root.dataset.theme === "dark");
+sky.hidden = false;
+sky.addEventListener("click", () => {
+  const dark = root.dataset.theme !== "dark";
+  try { localStorage.theme = dark ? "dark" : "light"; } catch {} // private windows may refuse storage
+  if (document.startViewTransition && !still.matches) document.startViewTransition(() => setTheme(dark)); else setTheme(dark);
+});

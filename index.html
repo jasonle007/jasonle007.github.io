@@ -14,15 +14,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/eb-garamond-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<script>try { if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark"; } catch {}</script>
+<link rel="stylesheet" href="style.css?v=9">
 <script src="quotes.js" defer></script>
-<script src="script.js?v=7" defer></script>
+<script src="script.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="bar-name" href="#top">Jason Le</a>
+  <div class="brand">
+    <a class="bar-name" href="#top">Jason Le</a>
+    <button class="sky" type="button" aria-label="Dark mode" aria-pressed="false" data-tip="Dark mode" hidden>
+      <svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><path d="M14.56 8.54L16.00 1.00L17.44 8.54ZM18.49 8.82L22.10 5.43L20.97 10.25ZM21.75 11.03L28.99 8.50L23.18 13.51ZM23.46 14.56L28.20 16.00L23.46 17.44ZM23.18 18.49L28.99 23.50L21.75 20.97ZM20.97 21.75L22.10 26.57L18.49 23.18ZM17.44 23.46L16.00 31.00L14.56 23.46ZM13.51 23.18L9.90 26.57L11.03 21.75ZM10.25 20.97L3.01 23.50L8.82 18.49ZM8.54 17.44L3.80 16.00L8.54 14.56ZM8.82 13.51L3.01 8.50L10.25 11.03ZM11.03 10.25L9.90 5.43L13.51 8.82Z"/><circle cx="16" cy="16" r="6"/></svg>
+      <svg class="moon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3.500 9.500A13 13 0 1 0 28.500 9.500A13.600 11.200 0 0 1 3.500 9.500Z"/></svg>
+    </button>
+  </div>
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
