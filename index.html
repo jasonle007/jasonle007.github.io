@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jasonle007.github.io/">
 <meta property="og:image" content="https://jasonle007.github.io/images/spirob-grip.jpg">
+<meta property="og:image:alt" content="Translucent soft robotic arm curled around a small basketball">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +29,9 @@
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
-    <a class="out" href="https://github.com/jasonle007">GitHub</a>
-    <a class="out" href="https://www.linkedin.com/in/jason-q-le/">LinkedIn</a>
-    <a class="out" href="resume.pdf">Resume</a>
+    <a class="out" data-tip="See my code" href="https://github.com/jasonle007">GitHub</a>
+    <a class="out" data-tip="Say hello" href="https://www.linkedin.com/in/jason-q-le/">LinkedIn</a>
+    <a class="out" data-tip="Open the PDF" href="resume.pdf">Resume</a>
   </nav>
   <div class="meander" aria-hidden="true"><div class="meander-fill"></div></div>
 </header>
@@ -47,8 +49,8 @@
       <p class="lead">I design mechanisms, build them, break them, and build them better.</p>
       <p>Mechanical engineering student at the University of Washington. I lead mechanical design at a startup, build a research device for ankle biomechanics, and teach CAD.</p>
       <p class="actions">
-        <a class="button" href="#projects">See my projects</a>
-        <a class="button plain" href="resume.pdf">Read my resume</a>
+        <a class="button" data-tip="Click me!" href="#projects">See my projects</a>
+        <a class="button plain" data-tip="Open the PDF" href="resume.pdf">Read my resume</a>
       </p>
     </div>
     <div class="column second" aria-hidden="true"></div>
@@ -119,6 +121,11 @@
         <li>Modeled gears, freehubs, bearings and shafts that turn pedaling into counter-rotating propeller thrust.</li>
         <li>CNC milled the crankshaft side plates and checked them against the drawings for gear train alignment.</li>
       </ul>
+      <ul class="photos">
+          <li><a href="images/sub-mill.jpg" data-caption="At the mill"><img src="images/sub-mill.jpg" width="675" height="900" loading="lazy" alt="Jason in safety glasses working at a milling machine"></a><span>At the mill</span></li>
+          <li><a href="images/sub-cutter.jpg" data-caption="Milling a part"><img src="images/sub-cutter.jpg" width="675" height="900" loading="lazy" alt="Milling cutter above a vise covered in metal chips"></a><span>Milling a part</span></li>
+          <li><a href="images/sub-drivetrain.jpg" data-caption="Crank and gear in place"><img src="images/sub-drivetrain.jpg" width="675" height="900" loading="lazy" alt="Pedal crank and large gear mounted on an aluminum plate"></a><span>Crank and gear in place</span></li>
+        </ul>
     </div>
   </details>
 </section>
@@ -141,7 +148,12 @@
         </ul>
         <p>Based on <a href="https://www.cell.com/device/fulltext/S2666-9986(24)00603-3">SpiRobs by Wang, Freris and Wei</a>. I used AI help to write the script that generates the profile.</p>
       </details>
-      <p><a href="https://github.com/jasonle007/SpiRobs-Arm-Recreation">CAD and build log on GitHub</a></p>
+      <ul class="photos">
+          <li><a href="images/spirob-open.jpg" data-caption="Reaching"><img src="images/spirob-open.jpg" width="675" height="900" loading="lazy" alt="Soft arm standing straight beside a door knob"></a><span>Reaching</span></li>
+          <li><a href="images/spirob-closed.jpg" data-caption="Wrapped around a knob"><img src="images/spirob-closed.jpg" width="675" height="900" loading="lazy" alt="Soft arm wrapped around a door knob"></a><span>Wrapped around a knob</span></li>
+          <li><a href="images/spirob-curl.jpg" data-caption="Fully curled"><img src="images/spirob-curl.jpg" width="855" height="900" loading="lazy" alt="Soft arm curled into a spiral"></a><span>Fully curled</span></li>
+        </ul>
+      <p><a data-tip="See how I built it" href="https://github.com/jasonle007/SpiRobs-Arm-Recreation">CAD and build log on GitHub</a></p>
     </div>
   </article>
 
@@ -159,14 +171,18 @@
           <li>Running my leg geometry through a simulation the team sourced caught a scale error before printing.</li>
           <li>It took more than 7 prototype cycles to get a working leg.</li>
         </ul>
-        <figure class="inset"><img src="images/rubert-legs.jpg" width="900" height="1200" loading="lazy" alt="Six printed leg linkages laid out on a steel surface"></figure>
       </details>
-      <p><a href="https://github.com/jasonle007/Rubert-Spider-Robot">CAD and build log on GitHub</a></p>
+      <ul class="photos">
+          <li><a href="images/rubert-first-leg.jpg" data-caption="An early leg"><img src="images/rubert-first-leg.jpg" width="577" height="900" loading="lazy" alt="Flat yellow 3D printed leg linkage"></a><span>An early leg</span></li>
+          <li><a href="images/rubert-cad.jpg" data-caption="Full robot in CAD"><img src="images/rubert-cad.jpg" width="1100" height="683" loading="lazy" alt="CAD model of the six-legged robot with a red body and grey legs"></a><span>Full robot in CAD</span></li>
+          <li><a href="images/rubert-legs.jpg" data-caption="Six printed legs"><img src="images/rubert-legs.jpg" width="675" height="900" loading="lazy" alt="Six printed leg linkages laid out on a steel surface"></a><span>Six printed legs</span></li>
+        </ul>
+      <p><a data-tip="See how I built it" href="https://github.com/jasonle007/Rubert-Spider-Robot">CAD and build log on GitHub</a></p>
     </div>
   </article>
 
   <article class="project">
-    <figure><img src="images/gearbox.jpg" width="380" height="480" loading="lazy" alt="Open cycloidal gearbox held in one hand, showing the rotor and ring of steel pins"></figure>
+    <figure><img src="images/gearbox.jpg" width="871" height="1100" loading="lazy" alt="Open cycloidal gearbox held in one hand, showing the rotor and ring of steel pins"></figure>
     <div class="project-text">
       <h3>Cycloidal gearbox</h3>
       <p>A compact, 3D printed speed reducer for the CoRE Lab device, designed around an 11 N·m torque requirement.</p>
@@ -179,7 +195,11 @@
           <li>Small errors stacked up across the assembly and took more than 12 design cycles to resolve.</li>
         </ul>
       </details>
-      <p><a href="https://github.com/jasonle007/Cycloidal-Gearbox">CAD and build log on GitHub</a></p>
+      <ul class="photos">
+          <li><a href="images/gearbox-inserts.jpg" data-caption="Setting threaded inserts"><img src="images/gearbox-inserts.jpg" width="675" height="900" loading="lazy" alt="Soldering iron pressing a brass insert into a white printed part"></a><span>Setting threaded inserts</span></li>
+          <li><a href="images/gearbox-versions.jpg" data-caption="Printed parts"><img src="images/gearbox-versions.jpg" width="900" height="675" loading="lazy" alt="White printed gearbox parts spread across a desk"></a><span>Printed parts</span></li>
+        </ul>
+      <p><a data-tip="See how I built it" href="https://github.com/jasonle007/Cycloidal-Gearbox">CAD and build log on GitHub</a></p>
     </div>
   </article>
 </section>
@@ -217,10 +237,15 @@
   <h2>Get in touch</h2>
   <p>LinkedIn is the best way to reach me.</p>
   <p class="actions">
-    <a class="button" href="https://www.linkedin.com/in/jason-q-le/">Message me on LinkedIn</a>
-    <a class="button plain" href="https://github.com/jasonle007">GitHub</a>
-    <a class="button plain" href="resume.pdf">Resume</a>
+    <a class="button" data-tip="Say hello" href="https://www.linkedin.com/in/jason-q-le/">Message me on LinkedIn</a>
+    <a class="button plain" data-tip="See my code" href="https://github.com/jasonle007">GitHub</a>
+    <a class="button plain" data-tip="Open the PDF" href="resume.pdf">Resume</a>
   </p>
 </footer>
+
+<dialog class="viewer" aria-label="Photo">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <form method="dialog"><button class="button">Close</button></form>
+</dialog>
 </body>
 </html>

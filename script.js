@@ -24,3 +24,20 @@ if ("IntersectionObserver" in window) {
     watcher.observe(part);
   }
 }
+
+// Photos open larger on the page. Without JavaScript the link opens the image itself.
+const viewer = document.querySelector(".viewer");
+if (viewer.showModal) {
+  for (const link of document.querySelectorAll(".photos a")) {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const photo = viewer.querySelector("img");
+      photo.src = link.href;
+      photo.alt = link.querySelector("img").alt;
+      viewer.querySelector("figcaption").textContent = link.dataset.caption;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
+}
