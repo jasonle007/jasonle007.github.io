@@ -77,6 +77,23 @@ if (viewer.showModal) {
 const saying = document.querySelector(".saying");
 const track = saying.querySelector(".quote-track");
 const controls = saying.querySelector(".quote-controls");
+// Six quotes a week from quotes.js, changing every Monday. The six in the page are the first week's set.
+const perWeek = 6;
+const now = new Date();
+const monday = Math.floor((now.getTime() / 6e4 - now.getTimezoneOffset()) / 1440 - 4); // days since Monday 5 January 1970, local time
+const weeks = Math.floor((window.quotePool ?? []).length / perWeek);
+const week = weeks ? Math.floor(monday / 7) % weeks : 0;
+if (weeks) {
+  track.replaceChildren(...quotePool.slice(week * perWeek, (week + 1) * perWeek).map(({ text, author, work, where }) => {
+    const quote = document.createElement("blockquote"), line = document.createElement("p"), source = document.createElement("footer");
+    line.textContent = text;
+    source.append(author + ", ");
+    if (work) { const title = document.createElement("cite"); title.textContent = work; source.append(title); }
+    if (where) source.append((work ? ", " : "") + where);
+    quote.append(line, source);
+    return quote;
+  }));
+}
 const quotes = [...track.children];
 const firstAgain = quotes[0].cloneNode(true); // lets the last quote carry on leftward to the first
 firstAgain.setAttribute("aria-hidden", "true");
