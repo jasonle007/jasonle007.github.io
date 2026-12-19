@@ -10,3 +10,4 @@ Plain HTML, CSS and JavaScript with no build step. Every push to `main` updates 
 | Colors, type, spacing | `style.css` (colors are at the top) |
 | Scroll effects | `script.js` |
 | Photos | `images/` |
+| Resume | `resume.pdf` (a copy of the one in the `resume` repo, so update both) |
