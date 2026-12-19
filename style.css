@@ -47,16 +47,10 @@ a:hover { text-decoration-thickness: 2px; }
 .column { position: relative; min-height: 340px; margin: 34px 7px 0; background: var(--shaft) center / 100% 100%; animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
 .column::before { content: ""; position: absolute; inset: -34px -10px 100%; background: var(--capital) center / 100% 100%; }
 /* Each column has its own cracks and chips */
-.porch > :nth-child(1) { --shaft: url("images/temple-shaft-a.webp"); --capital: url("images/temple-capital-a.webp"); }
-.porch > :nth-child(2) { --shaft: url("images/temple-shaft-b.webp"); --capital: url("images/temple-capital-b.webp"); }
-.porch > :nth-child(4) { --shaft: url("images/temple-shaft-c.webp"); --capital: url("images/temple-capital-a.webp"); }
-.porch > :nth-child(5) { --shaft: url("images/temple-shaft-d.webp"); --capital: url("images/temple-capital-b.webp"); }
-/* On wide screens the right corner has fallen: a broken column, and no beam above it */
-@media (min-width: 821px) {
-  .porch > :nth-child(5) { --shaft: url("images/temple-stump.webp"); align-self: end; height: 50%; min-height: 170px; margin-top: 0; }
-  .porch > :nth-child(5)::before { display: none; }
-  .porch::before { -webkit-mask: linear-gradient(90deg, #000 78%, transparent 90%); mask: linear-gradient(90deg, #000 78%, transparent 90%); }
-}
+.porch > :nth-child(1) { --shaft: url("images/temple-column-a.webp"); --capital: url("images/temple-top-a.webp"); }
+.porch > :nth-child(2) { --shaft: url("images/temple-column-b.webp"); --capital: url("images/temple-top-b.webp"); }
+.porch > :nth-child(4) { --shaft: url("images/temple-column-c.webp"); --capital: url("images/temple-top-a.webp"); }
+.porch > :nth-child(5) { --shaft: url("images/temple-column-d.webp"); --capital: url("images/temple-top-b.webp"); }
 .column::after { content: ""; position: absolute; inset: auto -14px -5px; height: 12px; background: radial-gradient(closest-side, rgb(36 40 44 / .38), transparent); }
 .second { animation-delay: .2s; }
 @keyframes rise { from { clip-path: inset(100% -14px -6px); } to { clip-path: inset(-34px -14px -6px); } }
