@@ -13,9 +13,7 @@
 <meta property="og:image:alt" content="Translucent soft robotic arm curled around a small basketball">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" href="fonts/eb-garamond-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
@@ -39,9 +37,10 @@
 <main id="main">
 
 <section class="temple" id="top">
-  <div class="pediment" aria-hidden="true"></div>
-  <div class="architrave"><h1>Jason Le</h1></div>
-  <div class="frieze" aria-hidden="true"></div>
+  <h1><picture>
+    <source media="(max-width: 820px)" srcset="images/temple-front-small.webp" width="1440" height="804">
+    <img src="images/temple-front.webp" width="2800" height="808" fetchpriority="high" alt="Jason Le">
+  </picture></h1>
   <div class="porch">
     <div class="column" aria-hidden="true"></div>
     <div class="column second" aria-hidden="true"></div>
@@ -64,151 +63,227 @@
   <p class="hint">Open a role to read more.</p>
 
   <details class="role" open>
-    <summary>
-      <span class="role-title">Lead Mechanical Engineer</span>
-      <span class="role-place">AutoStringer, Seattle startup</span>
-      <span class="role-date">Sep 2026 to now</span>
-    </summary>
-    <div class="role-body">
-      <p>AutoStringer is developing an automated tennis racket stringing machine. I own the full assembly CAD in Onshape.</p>
-      <ul>
-        <li>Design and prototype the XYZ carriage system that positions the string.</li>
-        <li>Lead mechanical design of the full system prototype.</li>
-        <li>Develop a hydraulic clamping mechanism, docked by the gantry, to do the job of floating tennis clamps.</li>
-      </ul>
-    </div>
+    <summary><span class="role-title">Lead Mechanical Engineer</span><span class="role-place">AutoStringer, Seattle startup</span><span class="role-date">Sep 2026 to now</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>AutoStringer is developing an automated tennis racket stringing machine. I own the full assembly CAD in Onshape.</p>
+          <ul>
+          <li>Design and prototype the XYZ carriage system that positions the string.</li>
+          <li>Lead mechanical design of the full system prototype.</li>
+          <li>Develop a hydraulic clamping mechanism, docked by the gantry, to do the job of floating tennis clamps.</li>
+          </ul>
+      </div>
+    </div></div>
   </details>
 
   <details class="role">
-    <summary>
-      <span class="role-title">Robotics Researcher</span>
-      <span class="role-place">CoRE Lab, University of Washington</span>
-      <span class="role-date">May 2026 to now</span>
-    </summary>
-    <div class="role-body">
-      <p>I design a device that measures human ankle proprioception, the sense of where your joint is, within UW's Department of Orthopaedic Surgery and Sports Medicine.</p>
-      <ul>
-        <li>Carry the drivetrain from requirements and static load analysis through CAD, prototyping and assembly.</li>
-        <li>Build the gearbox, motor mount and structural mount from 3D printed parts and purchased hardware.</li>
-        <li>Present prototypes at weekly check-ins with the principal investigator.</li>
-      </ul>
-    </div>
+    <summary><span class="role-title">Undergraduate Teaching Assistant</span><span class="role-place">ME 123, Visualization and CAD</span><span class="role-date">Sep 2026 to now</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <ul>
+          <li>Lead two weekly SolidWorks labs of 26 students, covering parametric modeling, manufacturing and GD&amp;T.</li>
+          <li>Grade work for 170 students with a team of 7 teaching assistants.</li>
+          </ul>
+      </div>
+    </div></div>
   </details>
 
   <details class="role">
-    <summary>
-      <span class="role-title">Undergraduate Teaching Assistant</span>
-      <span class="role-place">ME 123, Visualization and CAD</span>
-      <span class="role-date">Sep 2026 to now</span>
-    </summary>
-    <div class="role-body">
-      <ul>
-        <li>Lead two weekly SolidWorks labs of 26 students, covering parametric modeling, manufacturing and GD&amp;T.</li>
-        <li>Grade work for 170 students with a team of 7 teaching assistants.</li>
-      </ul>
-    </div>
+    <summary><span class="role-title">Robotics Researcher</span><span class="role-place">CoRE Lab, University of Washington</span><span class="role-date">May 2026 to now</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>I design a device that measures human ankle proprioception, the sense of where your joint is, within UW's Department of Orthopaedic Surgery and Sports Medicine.</p>
+          <ul><li>Carry the drivetrain from requirements and static load analysis through CAD, prototyping and assembly.</li><li>Build the gearbox, motor mount and structural mount from 3D printed parts and purchased hardware.</li><li>Present prototypes at weekly check-ins with the principal investigator.</li></ul>
+      </div>
+    </div></div>
   </details>
 
   <details class="role">
-    <summary>
-      <span class="role-title">Drivetrain Engineer</span>
-      <span class="role-place">Human Powered Submarine</span>
-      <span class="role-date">Oct 2025 to Jun 2026</span>
-    </summary>
-    <div class="role-body">
-      <p>The team placed 3rd at the 2026 European International Submarine Races.</p>
-      <ul>
-        <li>Modeled gears, freehubs, bearings and shafts that turn pedaling into counter-rotating propeller thrust.</li>
-        <li>CNC milled the crankshaft side plates and checked them against the drawings for gear train alignment.</li>
-      </ul>
+    <summary><span class="role-title">Drivetrain Engineer</span><span class="role-place">Human Powered Submarine</span><span class="role-date">Oct 2025 to Jun 2026</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>The team placed 3rd at the 2026 European International Submarine Races.</p>
+          <ul>
+          <li>Modeled gears, freehubs, bearings and shafts that turn pedaling into counter-rotating propeller thrust.</li>
+          <li>CNC milled the crankshaft side plates and checked them against the drawings for gear train alignment.</li>
+          <li>Trained on the mill, lathe and general shop tools.</li>
+          </ul>
+      </div>
       <ul class="photos">
-          <li><a href="images/sub-mill.jpg" data-caption="At the mill"><img src="images/sub-mill.jpg" width="675" height="900" loading="lazy" alt="Jason in safety glasses working at a milling machine"></a><span>At the mill</span></li>
-          <li><a href="images/sub-cutter.jpg" data-caption="Milling a part"><img src="images/sub-cutter.jpg" width="675" height="900" loading="lazy" alt="Milling cutter above a vise covered in metal chips"></a><span>Milling a part</span></li>
-          <li><a href="images/sub-drivetrain.jpg" data-caption="Crank and gear in place"><img src="images/sub-drivetrain.jpg" width="675" height="900" loading="lazy" alt="Pedal crank and large gear mounted on an aluminum plate"></a><span>Crank and gear in place</span></li>
-        </ul>
-    </div>
+        <li><a href="images/sub-handwheel.jpg" data-caption="At the mill"><img src="images/sub-handwheel.jpg" width="675" height="900" loading="lazy" alt="Jason in safety glasses turning the handwheel of a green milling machine"></a><span>At the mill</span></li>
+        <li><a href="images/sub-mill.jpg" data-caption="Setting the quill"><img src="images/sub-mill.jpg" width="675" height="900" loading="lazy" alt="Jason reaching for the quill handle of a milling machine"></a><span>Setting the quill</span></li>
+        <li><a href="images/sub-lining-up.jpg" data-caption="Lining up the cut"><img src="images/sub-lining-up.jpg" width="675" height="900" loading="lazy" alt="Jason adjusting the head of a milling machine"></a><span>Lining up the cut</span></li>
+        <li><a href="images/sub-cutter.jpg" data-caption="Milling a part"><img src="images/sub-cutter.jpg" width="675" height="900" loading="lazy" alt="Milling cutter above a vise covered in metal chips"></a><span>Milling a part</span></li>
+        <li><a href="images/sub-drivetrain.jpg" data-caption="Crank and gear in place"><img src="images/sub-drivetrain.jpg" width="675" height="900" loading="lazy" alt="Pedal crank and large gear mounted on an aluminum plate"></a><span>Crank and gear in place</span></li>
+      </ul>
+    </div></div>
+  </details>
+  <details class="role">
+    <summary><span class="role-title">Bio-Robotics Engineer</span><span class="role-place">WOOF3D, 3D printing club</span><span class="role-date">Jan 2026 to Jun 2026</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <ul><li>Researched how spiders walk, then compared Jansen and Klann linkages for a leg driven by one servo.</li><li>Modeled and printed the legs in SolidWorks and Onshape, testing each version and feeding the results into the next.</li></ul><p><a data-tip="Click me!" href="#rubert">See Rubert the spider robot</a></p>
+      </div>
+    </div></div>
+  </details>
+  <details class="role">
+    <summary><span class="role-title">Mechanical Systems Engineer</span><span class="role-place">Washington Tunneling</span><span class="role-date">Nov 2025 to Jun 2026</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <ul><li>Reshaped the cutter head to a triangular profile in SolidWorks, to get more parts from each stock block and ease stress at the base.</li><li>Wrote 3 manufacturing process plans covering bandsaw and mill operations, tooling and setup.</li></ul>
+      </div>
+    </div></div>
+  </details>
+  <details class="role">
+    <summary><span class="role-title">Founder, School-Wide Composting Program</span><span class="role-place">International School of Beaverton</span><span class="role-date">Oct 2024 to Jun 2025</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <ul><li>Co-founded the program and designed and built its 3-bin composter.</li><li>Secured $640 in grant funding through proposals and presentations to school leadership.</li><li>Worked with administration, dining staff and the environmental club to start composting over 150 lbs of lunch waste.</li></ul>
+      </div>
+      <ul class="photos">
+        <li><a href="images/compost-bins.jpg" data-caption="The 3-bin composter"><img src="images/compost-bins.jpg" width="900" height="540" loading="lazy" alt="Wooden frame with three open bays and wire mesh walls, standing on gravel"></a><span>The 3-bin composter</span></li>
+      </ul>
+    </div></div>
   </details>
 </section>
 
 <section class="block" id="projects">
   <h2>Projects</h2>
+  <p class="hint">Open a project to see how it was built.</p>
 
-  <article class="project">
-    <figure><img src="images/spirob-grip.jpg" width="900" height="1200" loading="lazy" alt="Translucent soft robotic arm curled around a small basketball"></figure>
-    <div class="project-text">
-      <h3>SpiRob soft arm</h3>
-      <p>A tendon-driven arm, 250 mm long, that curls around whatever it touches. I recreated it from a published research paper and printed it in flexible TPU.</p>
-      <p class="result">Held a 5 lb pull before slipping.</p>
-      <details>
-        <summary>What went wrong and what fixed it</summary>
-        <ul>
-          <li>The first model was a smooth cone with shallow notches and looked nothing like the paper's arm. I switched to deep, repeated tapered units.</li>
-          <li>Fishing line would not feed through 1.0 mm cable holes, so I opened them to 2.0 mm.</li>
-          <li>Slower printing, less retraction and strong supports gave the first good full-length print.</li>
-        </ul>
-        <p>Based on <a href="https://www.cell.com/device/fulltext/S2666-9986(24)00603-3">SpiRobs by Wang, Freris and Wei</a>. I used AI help to write the script that generates the profile.</p>
-      </details>
+  <details class="role project" id="gearbox">
+    <summary><img class="thumb" src="images/gearbox.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Cycloidal gearbox</span><span class="role-place">A compact speed reducer for an ankle research device.</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>A compact, 3D printed speed reducer for the CoRE Lab device, designed around an 11 N·m torque requirement.</p>
+          <p class="result">28 components in a 112 mm package, with $79.40 of purchased parts.</p>
+          <h4>What went wrong and what fixed it</h4>
+          <ul>
+          <li>Printed holes shrank by 0.3 mm. I corrected for it in the slicer.</li>
+          <li>Tight bearing fits were eased with thin cuts that let the plastic flex.</li>
+          <li>Small errors stacked up across the assembly and took more than 12 design cycles to resolve.</li>
+          </ul>
+          <p><a data-tip="See how I built it" href="https://github.com/jasonle007/Cycloidal-Gearbox">CAD and build log on GitHub</a></p>
+      </div>
       <ul class="photos">
-          <li><a href="images/spirob-open.jpg" data-caption="Reaching"><img src="images/spirob-open.jpg" width="675" height="900" loading="lazy" alt="Soft arm standing straight beside a door knob"></a><span>Reaching</span></li>
-          <li><a href="images/spirob-closed.jpg" data-caption="Wrapped around a knob"><img src="images/spirob-closed.jpg" width="675" height="900" loading="lazy" alt="Soft arm wrapped around a door knob"></a><span>Wrapped around a knob</span></li>
-          <li><a href="images/spirob-curl.jpg" data-caption="Fully curled"><img src="images/spirob-curl.jpg" width="855" height="900" loading="lazy" alt="Soft arm curled into a spiral"></a><span>Fully curled</span></li>
-        </ul>
-      <p><a data-tip="See how I built it" href="https://github.com/jasonle007/SpiRobs-Arm-Recreation">CAD and build log on GitHub</a></p>
-    </div>
-  </article>
-
-  <article class="project">
-    <figure><img src="images/rubert.jpg" width="900" height="1200" loading="lazy" alt="Six-legged 3D printed spider robot with exposed servo wiring on a terrazzo table"></figure>
-    <div class="project-text">
-      <h3>Rubert the spider robot</h3>
-      <p>A walking robot from UW's WOOF3D club. I took on the legs: Jansen linkages that turn one spinning servo into a natural step.</p>
-      <p class="result">One leg walks cleanly. The full gait is still in progress.</p>
-      <details>
-        <summary>What went wrong and what fixed it</summary>
-        <ul>
+        <li><a href="images/gearbox.jpg" data-caption="Rotor and pins"><img src="images/gearbox.jpg" width="871" height="1100" loading="lazy" alt="Open cycloidal gearbox held in one hand, showing the rotor and ring of steel pins"></a><span>Rotor and pins</span></li>
+        <li><a href="images/gearbox-inserts.jpg" data-caption="Setting threaded inserts"><img src="images/gearbox-inserts.jpg" width="675" height="900" loading="lazy" alt="Soldering iron pressing a brass insert into a white printed part"></a><span>Setting threaded inserts</span></li>
+        <li><a href="images/gearbox-versions.jpg" data-caption="Printed parts"><img src="images/gearbox-versions.jpg" width="900" height="675" loading="lazy" alt="White printed gearbox parts spread across a desk"></a><span>Printed parts</span></li>
+      </ul>
+    </div></div>
+  </details>
+  <details class="role project" id="rubert">
+    <summary><img class="thumb" src="images/rubert.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Rubert the spider robot</span><span class="role-place">A six-legged walker with one servo for each leg.</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>A walking robot from UW's WOOF3D club. I took on the legs: Jansen linkages that turn one spinning servo into a natural step.</p>
+          <p class="result">One leg walks cleanly. The full gait is still in progress.</p>
+          <h4>What went wrong and what fixed it</h4>
+          <ul>
           <li>Links kept snapping, so I turned the parts to run the print layers along the bending direction.</li>
           <li>Layers separated under load until I printed the parts one at a time.</li>
           <li>Running my leg geometry through a simulation the team sourced caught a scale error before printing.</li>
           <li>It took more than 7 prototype cycles to get a working leg.</li>
-        </ul>
-      </details>
+          </ul>
+          <p><a data-tip="See how I built it" href="https://github.com/jasonle007/Rubert-Spider-Robot">CAD and build log on GitHub</a></p>
+      </div>
       <ul class="photos">
-          <li><a href="images/rubert-first-leg.jpg" data-caption="An early leg"><img src="images/rubert-first-leg.jpg" width="577" height="900" loading="lazy" alt="Flat yellow 3D printed leg linkage"></a><span>An early leg</span></li>
-          <li><a href="images/rubert-cad.jpg" data-caption="Full robot in CAD"><img src="images/rubert-cad.jpg" width="1100" height="683" loading="lazy" alt="CAD model of the six-legged robot with a red body and grey legs"></a><span>Full robot in CAD</span></li>
-          <li><a href="images/rubert-legs.jpg" data-caption="Six printed legs"><img src="images/rubert-legs.jpg" width="675" height="900" loading="lazy" alt="Six printed leg linkages laid out on a steel surface"></a><span>Six printed legs</span></li>
-        </ul>
-      <p><a data-tip="See how I built it" href="https://github.com/jasonle007/Rubert-Spider-Robot">CAD and build log on GitHub</a></p>
-    </div>
-  </article>
+        <li><a href="images/rubert.jpg" data-caption="Wired up"><img src="images/rubert.jpg" width="900" height="1200" loading="lazy" alt="Six-legged 3D printed spider robot with exposed servo wiring on a terrazzo table"></a><span>Wired up</span></li>
+        <li><a href="images/rubert-first-leg.jpg" data-caption="An early leg"><img src="images/rubert-first-leg.jpg" width="577" height="900" loading="lazy" alt="Flat yellow 3D printed leg linkage"></a><span>An early leg</span></li>
+        <li><a href="images/rubert-cad.jpg" data-caption="Full robot in CAD"><img src="images/rubert-cad.jpg" width="1100" height="683" loading="lazy" alt="CAD model of the six-legged robot with a red body and grey legs"></a><span>Full robot in CAD</span></li>
+        <li><a href="images/rubert-legs.jpg" data-caption="Six printed legs"><img src="images/rubert-legs.jpg" width="675" height="900" loading="lazy" alt="Six printed leg linkages laid out on a steel surface"></a><span>Six printed legs</span></li>
+      </ul>
+    </div></div>
+  </details>
+  <details class="role project" id="spirob">
+    <summary><img class="thumb" src="images/spirob-grip.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">SpiRob soft arm</span><span class="role-place">A soft arm that curls around whatever it touches.</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>A tendon-driven arm, 250 mm long, that curls around whatever it touches. I recreated it from a published research paper and printed it in flexible TPU.</p>
+          <p class="result">Held a 5 lb pull before slipping.</p>
+          <h4>What went wrong and what fixed it</h4>
+          <ul>
+          <li>The first model was a smooth cone with shallow notches and looked nothing like the paper's arm. I switched to deep, repeated tapered units.</li>
+          <li>Fishing line would not feed through 1.0 mm cable holes, so I opened them to 2.0 mm.</li>
+          <li>Slower printing, less retraction and strong supports gave the first good full-length print.</li>
+          </ul>
+          <p>Based on <a href="https://www.cell.com/device/fulltext/S2666-9986(24)00603-3">SpiRobs by Wang, Freris and Wei</a>. I used AI help to write the script that generates the profile.</p>
+          <p><a data-tip="See how I built it" href="https://github.com/jasonle007/SpiRobs-Arm-Recreation">CAD and build log on GitHub</a></p>
+      </div>
+      <ul class="photos">
+        <li><a href="images/spirob-grip.jpg" data-caption="Holding a ball"><img src="images/spirob-grip.jpg" width="900" height="1200" loading="lazy" alt="Translucent soft robotic arm curled around a small basketball"></a><span>Holding a ball</span></li>
+        <li><a href="images/spirob-open.jpg" data-caption="Reaching"><img src="images/spirob-open.jpg" width="675" height="900" loading="lazy" alt="Soft arm standing straight beside a door knob"></a><span>Reaching</span></li>
+        <li><a href="images/spirob-closed.jpg" data-caption="Wrapped around a knob"><img src="images/spirob-closed.jpg" width="675" height="900" loading="lazy" alt="Soft arm wrapped around a door knob"></a><span>Wrapped around a knob</span></li>
+        <li><a href="images/spirob-curl.jpg" data-caption="Fully curled"><img src="images/spirob-curl.jpg" width="855" height="900" loading="lazy" alt="Soft arm curled into a spiral"></a><span>Fully curled</span></li>
+      </ul>
+    </div></div>
+  </details>
 
-  <article class="project">
-    <figure><img src="images/gearbox.jpg" width="871" height="1100" loading="lazy" alt="Open cycloidal gearbox held in one hand, showing the rotor and ring of steel pins"></figure>
-    <div class="project-text">
-      <h3>Cycloidal gearbox</h3>
-      <p>A compact, 3D printed speed reducer for the CoRE Lab device, designed around an 11 N·m torque requirement.</p>
-      <p class="result">28 components in a 112 mm package, with $79.40 of purchased parts.</p>
-      <details>
-        <summary>What went wrong and what fixed it</summary>
-        <ul>
-          <li>Printed holes shrank by 0.3 mm. I corrected for it in the slicer.</li>
-          <li>Tight bearing fits were eased with thin cuts that let the plastic flex.</li>
-          <li>Small errors stacked up across the assembly and took more than 12 design cycles to resolve.</li>
-        </ul>
-      </details>
+  <h3 class="smaller">Smaller builds</h3>
+
+  <details class="role project" id="guard">
+    <summary><img class="thumb" src="images/guard-fitted.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Submarine gear guard</span><span class="role-place">A printed shield between the diver and the drive gear.</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>The submarine's large drive gear sits exposed inside a tight hull, close to the diver. With three drivetrain teammates, I designed and 3D printed a guard to cover it.</p>
+          <ul>
+          <li>Went through 5 design revisions and 3 design reviews with senior engineers.</li>
+          <li>Added a pinch hook so the guard can be removed.</li>
+          <li>Printed the shell and legs separately for a cleaner print, then bonded them with marine adhesive.</li>
+          </ul>
+      </div>
       <ul class="photos">
-          <li><a href="images/gearbox-inserts.jpg" data-caption="Setting threaded inserts"><img src="images/gearbox-inserts.jpg" width="675" height="900" loading="lazy" alt="Soldering iron pressing a brass insert into a white printed part"></a><span>Setting threaded inserts</span></li>
-          <li><a href="images/gearbox-versions.jpg" data-caption="Printed parts"><img src="images/gearbox-versions.jpg" width="900" height="675" loading="lazy" alt="White printed gearbox parts spread across a desk"></a><span>Printed parts</span></li>
-        </ul>
-      <p><a data-tip="See how I built it" href="https://github.com/jasonle007/Cycloidal-Gearbox">CAD and build log on GitHub</a></p>
-    </div>
-  </article>
+        <li><a href="images/guard-bonded.jpg" data-caption="Shell and legs bonded"><img src="images/guard-bonded.jpg" width="675" height="900" loading="lazy" alt="Black 3D printed curved guard with two legs, resting on a table"></a><span>Shell and legs bonded</span></li>
+        <li><a href="images/guard-fitted.jpg" data-caption="Fitted over the gear"><img src="images/guard-fitted.jpg" width="675" height="900" loading="lazy" alt="Black guard covering the gear beside a pedal crank on an aluminum plate"></a><span>Fitted over the gear</span></li>
+      </ul>
+    </div></div>
+  </details>
+  <details class="role project" id="toys">
+    <summary><img class="thumb" src="images/toy-buttons.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Adapted toys</span><span class="role-place">Rewiring toys so more kids can play with them.</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>At Husky ADAPT events, we open up toys and make them more accessible for kids. Most of the work is soldering and rerouting wires, so that pressing one large button can run the toy.</p>
+      </div>
+      <ul class="photos">
+        <li><a href="images/toy-open.jpg" data-caption="Opened up"><img src="images/toy-open.jpg" width="675" height="900" loading="lazy" alt="Blue toy taken apart on a table, showing its wiring"></a><span>Opened up</span></li>
+        <li><a href="images/toy-buttons.jpg" data-caption="Wired to big buttons"><img src="images/toy-buttons.jpg" width="776" height="900" loading="lazy" alt="Blue toy connected to a large red button and a small yellow one"></a><span>Wired to big buttons</span></li>
+        <li><a href="images/toy-contacts.jpg" data-caption="Finding the contacts"><img src="images/toy-contacts.jpg" width="900" height="675" loading="lazy" alt="Opened toy remote with its circuit board beside wire strippers and a red button"></a><span>Finding the contacts</span></li>
+        <li><a href="images/toy-solder.jpg" data-caption="Soldering new leads"><img src="images/toy-solder.jpg" width="675" height="900" loading="lazy" alt="Open green bubble toy held under a soldering station"></a><span>Soldering new leads</span></li>
+        <li><a href="images/dancer-base.jpg" data-caption="Inside the dancer's base"><img src="images/dancer-base.jpg" width="675" height="900" loading="lazy" alt="Open black box with a fan and wires, attached to a red fabric tube"></a><span>Inside the dancer's base</span></li>
+        <li><a href="images/dancer-up.jpg" data-caption="One press and it dances"><img src="images/dancer-up.jpg" width="675" height="900" loading="lazy" alt="Small red inflatable tube dancer standing upright on a table"></a><span>One press and it dances</span></li>
+      </ul>
+    </div></div>
+  </details>
+  <details class="role project" id="bench">
+    <summary><img class="thumb" src="images/bench-done.jpg" width="80" height="80" loading="lazy" alt=""><span class="role-title">Therapy center bench</span><span class="role-place">A padded bench built to a therapy center's needs.</span></summary>
+    <div class="panel"><div class="inside">
+      <div class="words">
+          <p>At a Husky ADAPT event, my team built a bench for a physical therapy center. The blueprint left people unsure where to start, so I gathered our questions and went through them with the center's representative. Her answers told us which features mattered most and let us split up the work.</p>
+          <p class="result">Finished to the center's requirements.</p>
+      </div>
+      <ul class="photos">
+        <li><a href="images/bench-square.jpg" data-caption="Putting the frame together"><img src="images/bench-square.jpg" width="675" height="900" loading="lazy" alt="Jason working on a long wooden bench frame on a workshop table"></a><span>Putting the frame together</span></li>
+        <li><a href="images/bench-drill.jpg" data-caption="Drilling"><img src="images/bench-drill.jpg" width="675" height="900" loading="lazy" alt="Jason drilling into a clamped wooden frame"></a><span>Drilling</span></li>
+        <li><a href="images/bench-frame.jpg" data-caption="Finished frame"><img src="images/bench-frame.jpg" width="900" height="675" loading="lazy" alt="Wooden bench frame with its padded top lifted off"></a><span>Finished frame</span></li>
+        <li><a href="images/bench-done.jpg" data-caption="With the padded top"><img src="images/bench-done.jpg" width="900" height="675" loading="lazy" alt="Finished bench with a grey padded top"></a><span>With the padded top</span></li>
+      </ul>
+    </div></div>
+  </details>
 </section>
 
-<section class="saying">
+<section class="saying" aria-label="Quotes from Greek and Roman philosophers">
+  <div class="quote-window"><div class="quote-track">
   <blockquote>
     <p>That which is an obstacle on the road helps us on this road.</p>
     <footer>Marcus Aurelius, <cite>Meditations</cite>, book 5</footer>
   </blockquote>
+  <blockquote><p>When a man does not know what harbour he is making for, no wind is the right wind.</p><footer>Seneca, <cite>Letters to Lucilius</cite>, letter 71</footer></blockquote>
+  <blockquote><p>The beginning is the most important part of any work.</p><footer>Plato, <cite>Republic</cite>, book 2</footer></blockquote>
+  <blockquote><p>For the things we have to learn before we can do them, we learn by doing them.</p><footer>Aristotle, <cite>Nicomachean Ethics</cite>, book 2</footer></blockquote>
+  <blockquote><p>You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.</p><footer>Heraclitus, fragment 12</footer></blockquote>
+  <blockquote><p>Let no one be slow to seek wisdom when he is young nor weary in the search thereof when he is grown old.</p><footer>Epicurus, <cite>Letter to Menoeceus</cite></footer></blockquote>
+  </div></div>
+  <div class="quote-controls" hidden></div>
 </section>
 
 <section class="block" id="skills">

@@ -19,11 +19,42 @@ if ("IntersectionObserver" in window) {
       watcher.unobserve(entry.target);
     }
   }, { rootMargin: "0px 0px -12% 0px" });
-  for (const part of document.querySelectorAll(".block:not(#projects), .project, .saying, .foot")) {
+  for (const part of document.querySelectorAll(".block, .saying, .foot")) {
     part.classList.add("reveal");
     watcher.observe(part);
   }
 }
+
+// Dropdowns slide open and shut, uncovering the text as they go. A click midway turns them around.
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+for (const role of document.querySelectorAll("details.role")) {
+  const panel = role.querySelector(".panel");
+  let slide;
+  role.querySelector("summary").addEventListener("click", (event) => {
+    if (still.matches) return;
+    event.preventDefault();
+    const opening = !role.open || role.classList.contains("closing");
+    const from = role.open ? panel.offsetHeight : 0;
+    slide?.cancel();
+    role.open = true;
+    role.classList.toggle("closing", !opening);
+    panel.style.overflow = "hidden";
+    slide = panel.animate({ height: [`${from}px`, `${opening ? panel.scrollHeight : 0}px`] }, { duration: 450, easing: "cubic-bezier(.25, .7, .25, 1)" });
+    slide.onfinish = () => {
+      role.open = opening;
+      role.classList.remove("closing");
+      panel.style.overflow = "";
+    };
+  });
+}
+
+// A link to a project opens its dropdown.
+function openTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches("details")) { target.open = true; target.scrollIntoView(); }
+}
+addEventListener("hashchange", openTarget);
+openTarget();
 
 // Photos open larger on the page. Without JavaScript the link opens the image itself.
 const viewer = document.querySelector(".viewer");
@@ -41,3 +72,63 @@ if (viewer.showModal) {
   }
   viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
 }
+
+// Quotes slide right to left every 7 seconds. Dots, swiping and a pause button control them.
+const saying = document.querySelector(".saying");
+const track = saying.querySelector(".quote-track");
+const controls = saying.querySelector(".quote-controls");
+const quotes = [...track.children];
+const firstAgain = quotes[0].cloneNode(true); // lets the last quote carry on leftward to the first
+firstAgain.setAttribute("aria-hidden", "true");
+track.append(firstAgain);
+let current = 0, paused = false, timer;
+
+function addButton(className, label, action) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", () => action(button));
+  controls.append(button);
+  return button;
+}
+const dots = quotes.map((quote, i) => addButton("dot", `Quote ${i + 1} of ${quotes.length}, ${quote.querySelector("footer").textContent.split(",")[0]}`, () => show(i)));
+addButton("pause", "Pause quotes", (button) => {
+  paused = !paused;
+  button.classList.toggle("stopped", paused);
+  button.setAttribute("aria-label", paused ? "Play quotes" : "Pause quotes");
+  schedule();
+});
+
+function show(index) {
+  current = index;
+  track.style.transform = `translateX(${-100 * index}%)`;
+  dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index % quotes.length));
+  schedule();
+}
+track.addEventListener("transitionend", () => {
+  if (current < quotes.length) return;
+  track.style.transition = "none"; // jump from the copy to the real first quote, unseen
+  show(0);
+  track.offsetWidth;
+  track.style.transition = "";
+});
+function schedule() {
+  clearTimeout(timer);
+  if (paused || still.matches || document.hidden || saying.matches(":hover") || saying.querySelector(":focus-visible")) return;
+  timer = setTimeout(() => show(Math.min(current + 1, quotes.length)), 7000);
+}
+for (const name of ["mouseenter", "mouseleave", "focusin", "focusout"]) saying.addEventListener(name, () => setTimeout(schedule));
+document.addEventListener("visibilitychange", schedule);
+still.addEventListener("change", schedule);
+
+let touchX;
+track.addEventListener("touchstart", (event) => { touchX = event.changedTouches[0].clientX; }, { passive: true });
+track.addEventListener("touchend", (event) => {
+  const moved = event.changedTouches[0].clientX - touchX;
+  if (moved < -50) show(Math.min(current + 1, quotes.length));
+  if (moved > 50) show((current + quotes.length - 1) % quotes.length);
+}, { passive: true });
+controls.hidden = false;
+saying.classList.add("quotes-ready");
+show(0);
