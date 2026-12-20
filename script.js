@@ -168,3 +168,33 @@ sky.addEventListener("click", () => {
   try { localStorage.theme = dark ? "dark" : "light"; } catch {} // private windows may refuse storage
   if (document.startViewTransition && !still.matches) document.startViewTransition(() => setTheme(dark)); else setTheme(dark);
 });
+
+// Magnetic buttons: the nearest one within reach leans toward the mouse and sticks until it gets away.
+const reach = 26, lean = 13; // pixels
+const magnets = [...document.querySelectorAll(".button, .sky")];
+let stuck = null;
+function stick(button, x = 0, y = 0) {
+  if (stuck && stuck !== button) { stuck.classList.remove("stuck"); stuck.style.translate = ""; }
+  stuck = button;
+  if (!button) return;
+  button.classList.add("stuck");
+  button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+}
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || still.matches) return stick(null);
+    let best = null;
+    for (const button of magnets) {
+      const box = button.getBoundingClientRect();
+      if (!box.width) continue;
+      // Measure from where the button rests, not from where it has been pulled to.
+      const [nowX, nowY = 0] = getComputedStyle(button).translate.split(" ").map((n) => parseFloat(n) || 0);
+      const dx = event.clientX - (box.left - nowX + box.width / 2), dy = event.clientY - (box.top - nowY + box.height / 2);
+      const gap = Math.hypot(Math.max(Math.abs(dx) - box.width / 2, 0), Math.max(Math.abs(dy) - box.height / 2, 0));
+      if (gap <= reach && (!best || gap < best.gap)) best = { button, gap, x: lean * dx / (box.width / 2 + reach), y: lean * dy / (box.height / 2 + reach) };
+    }
+    if (best) stick(best.button, best.x, best.y); else stick(null);
+  }, { passive: true });
+  addEventListener("scroll", () => stick(null), { passive: true });
+  root.addEventListener("pointerleave", () => stick(null));
+}

@@ -195,6 +195,11 @@ summary { cursor: pointer; }
 .bar .sky[data-tip]::after { right: auto; left: 0; border-radius: .2rem 1.2rem 1.2rem 1.2rem; }
 [data-tip]:focus-visible::after { opacity: 1; visibility: visible; transform: none; }
 
+/* Magnetic buttons. script.js sets translate toward the mouse; letting go springs back. */
+.button, .sky { transition: translate .55s cubic-bezier(.3, 1.9, .5, 1); }
+.stuck { transition: translate .14s ease-out; z-index: 4; }
+.button { position: relative; }
+
 /* Quill cursor and hover, for a mouse or trackpad only */
 @media (hover: hover) and (pointer: fine) {
   html { cursor: url("images/quill.svg") 2 30, auto; }
