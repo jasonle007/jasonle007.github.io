@@ -170,7 +170,7 @@ sky.addEventListener("click", () => {
 });
 
 // Magnetic buttons: the nearest one within reach leans toward the mouse and sticks until it gets away.
-const reach = 26, lean = 13; // pixels
+const reach = 18, lean = 6; // pixels, a gentle pull
 const magnets = [...document.querySelectorAll(".button, .sky")];
 let stuck = null;
 function stick(button, x = 0, y = 0) {

@@ -9,13 +9,15 @@
   --vein: #b4b8bc;
   --stone: #555b61;
   --ink: #24282c;
+  --gold: #85570c; /* bronze of the Helios sun: hovers, focus, the scroll key */
+  --gold-soft: rgb(133 87 12 / .55);
   --panel: 246 246 245;
   --shadow: 36 40 44;
   --step: linear-gradient(rgb(255 255 255 / .75), rgb(58 65 72 / .16));
   --lip: #fff;
   --carved: brightness(1); /* the stone images */
   --block: brightness(.96);
-  --block-picked: brightness(.78) sepia(1) saturate(2.1) hue-rotate(-16deg); /* the orange clay of Greek pottery */
+  --block-picked: brightness(1.02) drop-shadow(0 0 .6px var(--gold)) drop-shadow(0 0 4px var(--gold-soft)); /* a bronze edge, like gilded stone */
   color-scheme: light;
   --display: "EB Garamond", Georgia, serif;
   --text: "EB Garamond", Georgia, serif;
@@ -24,44 +26,48 @@
 
 /* Dark mode: black marble with pale veins, and the same stones by moonlight */
 :root[data-theme="dark"] {
-  --marble: #191c20;
-  --polished: #2b2f35;
-  --vein: #50565e;
-  --stone: #b0b5bb;
-  --ink: #ecebe7;
-  --panel: 40 44 50;
+  --marble: #1c1a18;
+  --polished: #2e2b28;
+  --vein: #58524a;
+  --stone: #b8b1a7;
+  --ink: #eeeae3;
+  --gold: #d9a957;
+  --gold-soft: rgb(217 169 87 / .5);
+  --panel: 44 41 38;
   --shadow: 0 0 0;
   --step: linear-gradient(rgb(128 135 145 / .55), rgb(50 55 62 / .55));
   --lip: rgb(255 255 255 / .22);
   --carved: brightness(.62) contrast(1.06);
   --block: brightness(.42);
-  --block-picked: brightness(.5) sepia(1) saturate(2.6) hue-rotate(-20deg) brightness(.7);
+  --block-picked: brightness(.5) drop-shadow(0 0 .6px var(--gold)) drop-shadow(0 0 4px var(--gold-soft));
   color-scheme: dark;
 }
-[data-theme="dark"] body::before { filter: invert(.9) hue-rotate(180deg) brightness(.8); }
+[data-theme="dark"] body::before { filter: invert(.9) hue-rotate(180deg) brightness(.8) sepia(.18); }
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { background: var(--marble); color: var(--ink); font: 1.3rem/1.5 var(--text); font-kerning: normal; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(236 237 238 / .4) 0 0), #e7e8e9 url("images/marble.jpg") center / cover; }
+body { background: var(--marble); color: var(--ink); font: 1.2rem/1.6 var(--text); font-kerning: normal; font-variant-numeric: oldstyle-nums proportional-nums; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(236 237 238 / .58) 0 0), #e7e8e9 url("images/marble.jpg") center / cover; }
 h1, h2, h3, .lead, blockquote p { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; }
 h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1.5rem; }
 h3 { font-size: 1.9rem; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a:hover { text-decoration-thickness: 1px; color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* Engraved labels: Garamond's own small capitals, lightly spaced */
+.bar nav, .role-date, .button, .hint, .credit, .saying footer { font-variant-caps: all-small-caps; letter-spacing: .06em; font-variant-numeric: oldstyle-nums tabular-nums; }
 .skip { position: absolute; left: -999px; z-index: 20; background: var(--polished); padding: .5rem 1rem; }
 .skip:focus { left: 1rem; top: 1rem; }
 
 /* Top bar. The Greek key darkens as you move down the page. */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: .7rem clamp(1rem, 4vw, 3rem) 0; background: rgb(var(--panel) / .94); }
 .bar a { text-decoration: none; }
-.bar a:hover { text-decoration: underline; }
+.bar a:hover { text-decoration: none; color: var(--gold); }
 .bar-name { font: 1.4rem var(--display); }
 /* Light and dark switch: the rayed sun of Helios, and the upturned crescent of Selene */
 .brand { display: flex; align-items: center; gap: .5rem; }
-.sky { position: relative; width: 36px; height: 36px; margin-block: -4px; padding: 0; border: 0; background: none; color: #94610f; }
+.sky { position: relative; width: 36px; height: 36px; margin-block: -4px; padding: 0; border: 0; background: none; color: var(--gold); cursor: pointer; }
 .sky svg { position: absolute; inset: 3px; width: 30px; height: 30px; fill: currentColor; transition: transform .45s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
 .sky:hover .sun { transform: rotate(30deg); }
 .sky:hover .moon { transform: rotate(-12deg); }
@@ -69,10 +75,10 @@ a:hover { text-decoration-thickness: 2px; }
 [data-theme="dark"] .sky { color: #dfe4ec; }
 [data-theme="dark"] .sky .moon { opacity: 1; transform: none; }
 [data-theme="dark"] .sky:hover .moon { transform: rotate(-12deg); }
-.bar nav { display: flex; gap: 1.4rem; font-size: 1.1rem; }
+.bar nav { display: flex; gap: 1.4rem; font-size: 1.15rem; }
 .bar nav .out:first-of-type, .bar nav a:nth-child(6) { margin-left: 1rem; }
 .meander { flex: 0 0 100%; height: 12px; margin-top: .6rem; background: linear-gradient(var(--vein), var(--vein)); -webkit-mask: var(--key) repeat-x; mask: var(--key) repeat-x; }
-.meander-fill { height: 100%; background: var(--ink); transform: scaleX(var(--progress, 0)); transform-origin: left; }
+.meander-fill { height: 100%; background: var(--gold); transform: scaleX(var(--progress, 0)); transform-origin: left; }
 
 /* Temple front. The carved images are made by work/temple/bake.js from the page's own marble. */
 .temple { min-height: 100svh; padding: 74px clamp(.75rem, 4vw, 4rem) 0; display: flex; flex-direction: column; max-width: 1500px; margin: auto; }
@@ -94,11 +100,11 @@ a:hover { text-decoration-thickness: 2px; }
 .intro .actions { margin-top: 2.8rem; }
 .lead { font-size: clamp(1.8rem, 3.4vw, 2.9rem); margin-bottom: 1.2rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
-.button { display: inline-block; padding: .6rem 1.3rem; background: var(--ink); color: var(--polished); border: 1px solid var(--ink); text-decoration: none; }
+.button { display: inline-block; padding: .6rem 1.4rem; background: var(--ink); color: var(--polished); border: 1px solid var(--ink); text-decoration: none; font-size: 1.15rem; line-height: 1.5; cursor: pointer; }
 button.button { font: inherit; }
-.button:hover { background: var(--stone); }
-.button.plain { background: transparent; color: var(--ink); }
-.button.plain:hover { background: var(--polished); }
+.button:hover { background: var(--ink); color: var(--polished); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.button.plain { background: transparent; color: var(--ink); border-color: var(--stone); }
+.button.plain:hover { background: transparent; color: var(--gold); border-color: var(--gold); box-shadow: none; }
 .steps { margin-inline: calc(clamp(.75rem, 4vw, 4rem) * -1); }
 .steps i { display: block; height: 16px; margin: 0 auto; background: var(--step); border-top: 1px solid var(--lip); border-bottom: 1px solid rgb(var(--shadow) / .2); }
 .steps i:nth-child(1) { width: 92%; } .steps i:nth-child(2) { width: 96%; }
@@ -117,8 +123,8 @@ summary { cursor: pointer; }
 .role summary:hover { background: rgb(var(--panel) / .7); }
 .role[open]:not(.closing) summary::after { transform: rotate(45deg); }
 .role-title { font: 500 1.65rem/1.2 var(--display); }
-.role-date { color: var(--stone); text-align: right; }
-.inside { display: grid; gap: 1.6rem clamp(2rem, 5vw, 6rem); padding: .3rem .5rem 2rem; }
+.role-date { color: var(--stone); text-align: right; font-size: 1.1rem; }
+.inside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem clamp(2rem, 5vw, 6rem); padding: .3rem .5rem 2rem; }
 .words { max-width: 46rem; }
 .words > * + * { margin-top: .8rem; }
 .words h4 { font-size: 1.3rem; font-weight: 600; margin-top: 1.2rem; }
@@ -127,16 +133,16 @@ summary { cursor: pointer; }
 
 /* Project rows are the same dropdowns, with a small photo in front */
 .project summary { grid-template-columns: 80px 1fr 1.3fr 1.2rem; align-items: center; }
-.thumb { width: 80px; height: 80px; object-fit: cover; border: 4px solid var(--polished); filter: grayscale(.65); transition: filter .3s; }
-.project summary:hover .thumb, .project[open] .thumb { filter: none; }
+.thumb { width: 80px; height: 80px; object-fit: cover; padding: 3px; background: var(--polished); border: 1px solid var(--vein); }
+.project summary:hover .thumb, .project[open] .thumb { border-color: var(--gold); }
 .smaller { margin: 3.2rem 0 1.2rem; }
 
 /* Small photo strips. A photo opens larger when clicked. */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); align-content: start; gap: 1rem .8rem; max-width: 27rem; list-style: none; padding: 0; }
 .photos li { max-width: 140px; margin: 0; font-size: 1.05rem; line-height: 1.25; color: var(--stone); }
 .photos a { display: block; margin-bottom: .3rem; }
-.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 4px solid var(--polished); filter: grayscale(.65); transition: filter .3s; }
-.photos a:hover img, .photos a:focus-visible img { filter: none; }
+.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; padding: 3px; background: var(--polished); border: 1px solid var(--vein); transition: border-color .2s; }
+.photos a:hover img, .photos a:focus-visible img { border-color: var(--gold); }
 .viewer { margin: auto; padding: 1rem; border: 1px solid var(--vein); background: var(--polished); color: var(--ink); text-align: center; }
 .viewer::backdrop { background: rgb(var(--shadow) / .72); }
 .viewer img { max-height: 74svh; width: auto; margin: auto; }
@@ -163,13 +169,13 @@ summary { cursor: pointer; }
 @media (max-width: 1300px) { .pillars h3 { min-height: 2.3em; display: flex; align-items: end; } }
 /* Every skill is a block of cut stone. Pointing at one lifts it out of the wall. Images come from work/temple/blocks.js. */
 .pillars ul { display: grid; gap: 6px; list-style: none; padding: 0; }
-.pillars li { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 72px; margin: 0; padding: .7rem 1.4rem; text-align: center; line-height: 1.2; font-weight: 500; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.pillars li { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 72px; margin: 0; padding: .7rem 1.4rem; text-align: center; line-height: 1.2; font-weight: 500; transition: transform .25s cubic-bezier(.2, .7, .2, 1), color .25s; }
 .pillars li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("images/temple-block-a.webp") center / 100% 100%; filter: var(--block) drop-shadow(0 2px 2px rgb(var(--shadow) / .3)); transition: filter .25s; }
 .pillars li:nth-child(3n + 2)::before { background-image: url("images/temple-block-b.webp"); }
 .pillars li:nth-child(3n)::before { background-image: url("images/temple-block-c.webp"); }
 .pillars div:nth-child(even) li::before { scale: -1 1; }
-.pillars li:is(:hover, :active) { transform: translateY(-7px); z-index: 1; }
-.pillars li:is(:hover, :active)::before { filter: var(--block-picked) drop-shadow(0 10px 8px rgb(var(--shadow) / .38)); }
+.pillars li:is(:hover, :active) { transform: translateY(-7px); z-index: 1; color: var(--gold); }
+.pillars li:is(:hover, :active)::before { filter: var(--block-picked) drop-shadow(0 10px 8px rgb(var(--shadow) / .32)); }
 .about { display: grid; grid-template-columns: 280px 1fr minmax(0, 380px); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .about > img { filter: grayscale(1); border: 12px solid var(--polished); }
 .about p { max-width: 46rem; }
@@ -194,16 +200,16 @@ summary { cursor: pointer; }
 .no-tips [data-tip]::after { display: none; }
 .bar .sky[data-tip]::after { right: auto; left: 0; border-radius: .2rem 1.2rem 1.2rem 1.2rem; }
 [data-tip]:focus-visible::after { opacity: 1; visibility: visible; transform: none; }
+/* Touch screens never hover, so the hidden bubbles would only widen the page */
+@media (hover: none) { [data-tip]::after { display: none; } }
 
 /* Magnetic buttons. script.js sets translate toward the mouse; letting go springs back. */
 .button, .sky { transition: translate .55s cubic-bezier(.3, 1.9, .5, 1); }
 .stuck { transition: translate .14s ease-out; z-index: 4; }
 .button { position: relative; }
 
-/* Quill cursor and hover, for a mouse or trackpad only */
+/* Hover bubbles show for a mouse or trackpad only */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("images/quill.svg") 2 30, auto; }
-  a, button, summary { cursor: url("images/quill-link.svg") 2 30, pointer; }
   [data-tip]:hover::after { opacity: 1; visibility: visible; transform: none; }
 }
 
@@ -220,6 +226,7 @@ summary { cursor: pointer; }
   .porch { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 1rem; padding: 0 .5rem; }
   .column { margin: 20px 3px 0; } .column::before { inset: -20px -6px 100%; }
   .column.second { display: none; }
+  .button { padding-inline: 1rem; letter-spacing: .03em; }
   .role summary { grid-template-columns: 1fr 1.2rem; }
   .role summary::after { grid-column: -2; grid-row: 1; }
   .role-place, .role-date { grid-column: 1; text-align: left; }
@@ -235,7 +242,7 @@ summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .column { animation: none; }
-  .sky svg, .pillars li, .pillars li::before, [data-tip]::after, .photos img, .thumb, .role summary::after, .dot::before, .quotes-ready .quote-track { transition: none; }
+  .sky svg, .pillars li, .button, .photos img, .pillars li::before, [data-tip]::after, .photos img, .thumb, .role summary::after, .dot::before, .quotes-ready .quote-track { transition: none; }
   .js .reveal { opacity: 1; transition: none; }
 }
 @media print { .bar { display: none; } .js .reveal { opacity: 1; } }
