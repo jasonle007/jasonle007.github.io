@@ -101,7 +101,7 @@ a:hover { text-decoration-thickness: 1px; color: var(--gold); }
 .lead { font-size: clamp(1.8rem, 3.4vw, 2.9rem); margin-bottom: 1.2rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
 .button { display: inline-block; padding: .6rem 1.4rem; background: var(--ink); color: var(--polished); border: 1px solid var(--ink); text-decoration: none; font-size: 1.15rem; line-height: 1.5; cursor: pointer; }
-button.button { font: inherit; }
+button.button { font-family: inherit; }
 .button:hover { background: var(--ink); color: var(--polished); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .button.plain { background: transparent; color: var(--ink); border-color: var(--stone); }
 .button.plain:hover { background: transparent; color: var(--gold); border-color: var(--gold); box-shadow: none; }
@@ -174,7 +174,7 @@ summary { cursor: pointer; }
 .pillars li:nth-child(3n + 2)::before { background-image: url("images/temple-block-b.webp"); }
 .pillars li:nth-child(3n)::before { background-image: url("images/temple-block-c.webp"); }
 .pillars div:nth-child(even) li::before { scale: -1 1; }
-.pillars li:is(:hover, :active) { transform: translateY(-7px); z-index: 1; color: var(--gold); }
+.pillars li:is(:hover, :active) { transform: translateY(-7px); z-index: 1; }
 .pillars li:is(:hover, :active)::before { filter: var(--block-picked) drop-shadow(0 10px 8px rgb(var(--shadow) / .32)); }
 .about { display: grid; grid-template-columns: 280px 1fr minmax(0, 380px); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .about > img { filter: grayscale(1); border: 12px solid var(--polished); }

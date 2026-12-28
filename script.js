@@ -118,6 +118,7 @@ addButton("pause", "Pause quotes", (button) => {
 });
 
 function show(index) {
+  if (still.matches) index %= quotes.length; // no slide, so nothing would jump back from the copy
   current = index;
   track.style.transform = `translateX(${-100 * index}%)`;
   dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index % quotes.length));
@@ -160,6 +161,7 @@ function setTheme(dark) {
   if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
   sky.setAttribute("aria-pressed", dark);
   sky.dataset.tip = dark ? "Light mode" : "Dark mode";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#1c1a18" : "#f6f6f5"; // the phone's browser bar matches the top bar
 }
 setTheme(root.dataset.theme === "dark");
 sky.hidden = false;
