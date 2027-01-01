@@ -129,6 +129,8 @@ summary { cursor: pointer; }
 .words > * + * { margin-top: .8rem; }
 .words h4 { font-size: 1.3rem; font-weight: 600; margin-top: 1.2rem; }
 .result { font-weight: 600; }
+.tools { color: var(--stone); font-size: 1.1rem; }
+.tools::before { content: "Tools: "; }
 @media (min-width: 1000px) { .inside:has(.photos) { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); } }
 
 /* Project rows are the same dropdowns, with a small photo in front */
